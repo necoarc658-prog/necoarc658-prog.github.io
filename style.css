@@ -56,3 +56,51 @@ body.celebration .garland{opacity:1!important;animation:garlandGlow 1.5s infinit
 body.celebration .snowflake{opacity:1!important;}
 @keyframes garlandGlow{from{filter:brightness(1);}to{filter:brightness(1.7);}}
 @media(max-width:600px){.container{padding:10px;}.screen{padding:18px;}.warning-label{font-size:14px;}.module-title{font-size:17px;}.final-title{font-size:24px;}.error-msg{font-size:12px;}}
+/* Стили для задания с фото */
+.photo-container {
+  text-align: center;
+  margin: 20px 0;
+}
+.photo-container img {
+  max-width: 100%;
+  border-radius: 8px;
+  border: 2px solid #333;
+  transition: all 1s ease;
+}
+.photo-container img.pixelated {
+  filter: blur(15px) pixelate(10px);
+  image-rendering: pixelated;
+}
+.photo-container img.revealed {
+  filter: none;
+  border-color: #4ade80;
+  box-shadow: 0 0 20px rgba(74, 222, 128, 0.5);
+}
+
+/* Стили для задания с видео */
+.video-container {
+  text-align: center;
+  margin: 20px 0;
+}
+.video-container video {
+  max-width: 100%;
+  border-radius: 8px;
+  border: 2px solid #333;
+}
+.video-container video.revealed {
+  border-color: #4ade80;
+  box-shadow: 0 0 20px rgba(74, 222, 128, 0.5);
+}
+
+/* Стили для задания с кванторами */
+.quantor-text {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 15px;
+  border-left: 3px solid #4ade80;
+  margin: 15px 0;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #ccc;
+  white-space: pre-wrap;
+}
