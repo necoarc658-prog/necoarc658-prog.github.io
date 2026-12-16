@@ -1,18 +1,22 @@
 const DEFAULT_QUESTS = [
   {type:"quiz",title:"Идентификация пользователей",description:"Система должна убедиться, что доступ имеют правильные люди. Кто в нашей семье в этом году сказал: «Я больше никогда не буду это делать!»?",options:["Мама","Папа","Брат","Сестра"],correct:0,successMessage:"Пользователи идентифицированы. Доступ разрешён."},
-  {type:"quiz",title:"База данных воспоминаний",description:"Система потеряла семейные фото. В каком году мы были на море и забыли крем от загара?",options:["2018","2020","2022","2024"],correct:2,successMessage:"Воспоминания восстановлены."},
+  {type:"quantor",title:"Логический сбой",description:"Алгоритм распределения новогодних дел дал сбой. Восстанови истину по аксиомам:\n\n1. ∀x ∈ {Ёлка, Ужин, Подарки}, ∃y ∈ {Мама, Папа, Дети} — каждое дело поручено кому-то\n2. ¬(∃y, ∀x) — никто не делает всё в одиночку\n3. Мама ≠ Подарки\n4. Папа уже взял Ужин\n\nВопрос: кто наряжает Ёлку?",options:["Только Мама","Только Дети","Мама и Дети вместе","Невозможно определить"],correct:2,successMessage:"Логический модуль восстановлен. Алгоритм работает корректно."},
+  {type:"photo",title:"База данных воспоминаний",description:"Система закрыла одно семейное фото. Обсудите вслух — что это за фото и в каком году оно сделано — и выберите ответ. После верного ответа фото «раскодируется».",photoUrl:"https://static.vecteezy.com/system/resources/thumbnails/044/755/631/small_2x/censor-checkered-texture-pixel-mosaic-pattern-blur-effect-hiding-text-image-or-another-forbidden-prohibited-or-privacy-content-adult-only-or-parenting-control-concep-vector.jpg",photoUrlFull:"https://avatars.mds.yandex.net/i?id=c2c513164f8ef254e7c3e146aed02fa0_l-5351536-images-thumbs&n=13",options:["Отпуск на море, 2023","Новый год всей семьёй, 2026","День рождения, 2024","Прогулка в парке, 2025"],correct:1,successMessage:"Воспоминания восстановлены. Фото загружено в полном качестве."},
+  {type:"video",title:"Восстановление видео-архива",description:"Видео прервалось на самом интересном месте! Посмотрите фрагмент и угадайте, что было дальше.",videoUrl:"https://www.w3schools.com/html/mov_bbb.mp4",stopAt:3,options:["Папа сказал тост","Мама принесла торт","Брат включил музыку","Сестра сделала фото"],correct:0,successMessage:"Видео-архив восстановлен. Фрагмент воспроизведён полностью."},
   {type:"physical",title:"Поиск резервного сервера",description:"🔍 Резервный сервер физически повреждён. Найдите его в квартире. Подсказка: там, где «холодная энергия» (морозилка).",successMessage:"Резервный сервер подключён. Прогресс: 50%."},
   {type:"quiz",title:"Кулинарный протокол",description:"Какое блюдо мама начинает готовить ПЕРВЫМ за 3 дня до Нового года?",options:["Оливье","Селёдку под шубой","Холодец","Мандарины"],correct:0,successMessage:"Кулинарный протокол восстановлен."},
   {type:"action",title:"Командная синхронизация",description:"⚡ Встаньте в круг и сделайте одновременно: хлопок над головой + поворот на 90° + крикните «О-О-О!»",successMessage:"Синхронизация завершена. Все пользователи в сети."},
-  {type:"quiz",title:"Анализ социальных паттернов",description:"Кто сказал в 2026 году: «В следующий раз я всё подготовлю заранее!»?",options:["Мама","Папа","Брат","Сестра"],correct:0,successMessage:"Паттерны проанализированы. Предсказание: повторится."},
-  {type:"physical",title:"Поиск главного ключа",description:"🔑 Финальный ключ спрятан в квартире. Подсказка: там, где хранятся самые тёплые воспоминания (фотоальбом / под ёлку / коробка с игрушками).",successMessage:"Главный ключ найден! Остался последний модуль."},
-  {type:"quiz",title:"Финальная калибровка",description:"Кто в этой семье самый лучший, добрый и любимый?",options:["Мама","Папа","Брат","Сестра","Все сразу ❤️"],correct:4,successMessage:"Калибровка завершена. Истина установлена."}
+  {type:"physical",title:"Поиск главного ключа",description:"🔑 Финальный ключ спрятан в квартире. Подсказка: там, где хранятся самые тёплые воспоминания (фотоальбом / под ёлку / коробка с игрушками).",successMessage:"Главный ключ найден! Остался последний модуль."}
 ];
 
 let quests = [];
 let currentQuestIndex = 0;
 let solvedCount = 0;
 const ERROR_IDS = ['error1','error2','error3','error4','error5','error6','error7','error8'];
+let currentVideo = null;
+
+// переносы строк из JSON делаем видимыми
+function nl(s){ return String(s).replace(/\n/g,'<br>'); }
 
 fetch('data.json')
   .then(r => { if(!r.ok) throw new Error('no file'); return r.json(); })
@@ -26,31 +30,84 @@ function showStartScreen(){
       <p><strong>От:</strong> Игорь Петрович (преподаватель)</p>
       <p><strong>Кому:</strong> Юлия</p><br>
       <p>«Юлия! Ваш сайт недоделан, у вас не хватает важного элемента — кода! Из-за этого сайт целиком сломался. У вас не только не будет зачёта, к вам теперь и Новый год не придёт!»</p><br>
-      <p>«Даю вам время всё исправить. Восстановите 8 повреждённых модулей.»</p>
+      <p>«Даю вам время всё исправить. Восстановите повреждённые модули.»</p>
     </div>
     <button class="action-btn" onclick="startQuest()">▶ Начать восстановление</button>`;
 }
+
 function startQuest(){ currentQuestIndex=0; showCurrentQuest(); }
+
 function showCurrentQuest(){
   if(currentQuestIndex>=quests.length){ showFinalScreen(); return; }
-  const q=quests[currentQuestIndex]; let c='';
+  const q=quests[currentQuestIndex];
+  const screen=document.getElementById('screen');
+  let c='';
+
   if(q.type==='quiz'){
     const opts=q.options.map((o,i)=>`<button class="option-btn" onclick="checkAnswer(${i})">${o}</button>`).join('');
-    c=`<div class="module-title">Модуль ${currentQuestIndex+1}: ${q.title}</div><div class="module-description">${q.description}</div><div class="options">${opts}</div>`;
-  } else if(q.type==='physical'){
-    c=`<div class="module-title">Модуль ${currentQuestIndex+1}: ${q.title}</div><div class="module-description">${q.description}</div><button class="action-btn" onclick="completePhysical()">✅ Я нашёл(ла)!</button>`;
-  } else {
-    c=`<div class="module-title">Модуль ${currentQuestIndex+1}: ${q.title}</div><div class="module-description">${q.description}</div><button class="action-btn" onclick="completePhysical()">✅ Выполнено!</button>`;
+    c=`<div class="module-title">Модуль ${currentQuestIndex+1}: ${q.title}</div><div class="module-description">${nl(q.description)}</div><div class="options">${opts}</div>`;
   }
-  document.getElementById('screen').innerHTML=c;
+  else if(q.type==='quantor'){
+    const opts=q.options.map((o,i)=>`<button class="option-btn" onclick="checkAnswer(${i})">${o}</button>`).join('');
+    c=`<div class="module-title">Модуль ${currentQuestIndex+1}: ${q.title}</div><div class="quantor-text">${nl(q.description)}</div><div class="options">${opts}</div>`;
+  }
+  else if(q.type==='photo'){
+    const opts=q.options.map((o,i)=>`<button class="option-btn" onclick="checkAnswer(${i})">${o}</button>`).join('');
+    c=`<div class="module-title">Модуль ${currentQuestIndex+1}: ${q.title}</div>
+       <div class="module-description">${nl(q.description)}</div>
+       <div class="photo-container"><img id="questPhoto" class="pixelated" src="${q.photoUrl}" alt="Закрытое фото"></div>
+       <div class="options">${opts}</div>`;
+  }
+  else if(q.type==='video'){
+    const opts=q.options.map((o,i)=>`<button class="option-btn" onclick="checkAnswer(${i})">${o}</button>`).join('');
+    c=`<div class="module-title">Модуль ${currentQuestIndex+1}: ${q.title}</div>
+       <div class="module-description">${nl(q.description)}</div>
+       <div class="video-container"><video id="questVideo" controls playsinline><source src="${q.videoUrl}" type="video/mp4">Ваш браузер не поддерживает видео.</video></div>
+       <div class="options">${opts}</div>`;
+    setTimeout(()=>setupVideo(q.stopAt), 500);
+  }
+  else if(q.type==='physical'){
+    c=`<div class="module-title">Модуль ${currentQuestIndex+1}: ${q.title}</div><div class="module-description">${nl(q.description)}</div><button class="action-btn" onclick="completePhysical()">✅ Я нашёл(ла)!</button>`;
+  }
+  else if(q.type==='action'){
+    c=`<div class="module-title">Модуль ${currentQuestIndex+1}: ${q.title}</div><div class="module-description">${nl(q.description)}</div><button class="action-btn" onclick="completePhysical()">✅ Выполнено!</button>`;
+  }
+
+  screen.innerHTML=c;
 }
+
+function setupVideo(stopAt){
+  const video=document.getElementById('questVideo');
+  if(video){
+    currentVideo=video;
+    video.addEventListener('timeupdate', function(){
+      if(video.currentTime>=stopAt){ video.pause(); video.currentTime=stopAt; }
+    });
+  }
+}
+
 function checkAnswer(i){
-  const q=quests[currentQuestIndex]; const btns=document.querySelectorAll('.option-btn');
+  const q=quests[currentQuestIndex];
+  const btns=document.querySelectorAll('.option-btn');
   btns.forEach(b=>b.disabled=true);
-  if(i===q.correct){ btns[i].classList.add('correct'); setTimeout(()=>showSuccessScreen(q.successMessage),800); }
-  else { btns[i].classList.add('wrong'); setTimeout(()=>{btns.forEach(b=>{b.classList.remove('wrong');b.disabled=false;});},1000); }
+  if(i===q.correct){
+    btns[i].classList.add('correct');
+    if(q.type==='photo') revealPhoto(q.photoUrlFull);
+    if(q.type==='video' && currentVideo) currentVideo.play();
+    setTimeout(()=>showSuccessScreen(q.successMessage), 1500);
+  } else {
+    btns[i].classList.add('wrong');
+    setTimeout(()=>{btns.forEach(b=>{b.classList.remove('wrong');b.disabled=false;});}, 1000);
+  }
 }
+
+function revealPhoto(fullUrl){
+  const img=document.getElementById('questPhoto');
+  if(img){ img.src=fullUrl; img.classList.remove('pixelated'); img.classList.add('revealed'); }
+}
+
 function completePhysical(){ showSuccessScreen(quests[currentQuestIndex].successMessage); }
+
 function showSuccessScreen(msg){
   solvedCount++;
   const pct=Math.round((solvedCount/quests.length)*100);
@@ -64,16 +121,18 @@ function showSuccessScreen(msg){
     <div class="hint">Прогресс: ${solvedCount} из ${quests.length}</div>
     <button class="action-btn" onclick="nextQuest()">▶ Следующий модуль</button></div>`;
 }
+
 function updateVisualStage(){
   const body=document.body;
   for(let i=0;i<=8;i++) body.classList.remove('broken-stage-'+i);
   body.classList.add('broken-stage-'+solvedCount);
-  // надёжно прячем красные надписи по одной (не зависит от кэша CSS)
   for(let i=0;i<solvedCount && i<ERROR_IDS.length;i++){
     const el=document.getElementById(ERROR_IDS[i]); if(el) el.style.display='none';
   }
 }
+
 function nextQuest(){ currentQuestIndex++; showCurrentQuest(); }
+
 function showFinalScreen(){
   const body=document.body;
   body.classList.add('celebration');
