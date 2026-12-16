@@ -8,6 +8,7 @@
 </head>
 <body class="broken-stage-0">
     <div class="scanlines"></div>
+
     <div class="decorations">
         <div class="snowflake" style="left:10%;animation-delay:0s;">❄</div>
         <div class="snowflake" style="left:20%;animation-delay:2s;">❄</div>
@@ -20,6 +21,7 @@
         <div class="snowflake" style="left:90%;animation-delay:1.5s;">❄</div>
         <div class="garland"></div>
     </div>
+
     <div class="error-messages">
         <div class="error-msg" id="error1">ERROR 404</div>
         <div class="error-msg" id="error2">SYSTEM FAILURE</div>
@@ -30,17 +32,23 @@
         <div class="error-msg" id="error7">FATAL ERROR</div>
         <div class="error-msg" id="error8">NEW YEAR NOT FOUND</div>
     </div>
+
     <div class="container">
         <div class="header">
             <div class="warning-label">⚠️ КРИТИЧЕСКАЯ ОШИБКА СИСТЕМЫ ⚠️</div>
             <div class="progress-container">
                 <div class="progress-label">Восстановление сайта:</div>
-                <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
                 <div class="progress-text" id="progressText">0%</div>
             </div>
         </div>
-        <div id="screen" class="screen"></div>
+
+        <div id="screen" class="screen">
+        </div>
     </div>
+
     <script src="script.js"></script>
 </body>
 </html>
