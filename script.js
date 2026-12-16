@@ -1,5 +1,5 @@
 const DEFAULT_QUESTS = [
-  {type:"quiz",title:"Идентификация пользователей",description:"Система должна убедиться, что доступ имеют правильные люди. Кто в нашей семье в этом году сказал: «Я больше никогда не буду это делать!»?",options:["Мама","Папа","Брат","Сестра"],correct:0,successMessage:"Пользователи идентифицированы. Доступ разрешён."},
+  {type:"quiz",title:"Идентификация пользователей",description:"Система должна убедиться, что доступ имеют правильные люди. Кто увидел на улице крысу, которая шла к адвокату?",options:["Мама","Папа","Аня","Саша","Юля"],correct:3,successPhoto:"https://sun9-8.vkuserphoto.ru/s/v1/ig2/JSmjRYz0xKzN2-UspSLqPQiwv8Qjzpj7HOcwe16SmKFxe6tq2S0fEReAcWRCN3l7_dt-JokVbyE7BxzPRCJ7xZm6.jpg?quality=95&as=32x43,48x64,72x96,108x143,160x213,240x319,360x478,480x638,540x717,640x850,720x957,1080x1435,1280x1700,1440x1913,1927x2560&from=bu&cs=1927x0",successMessage:"Пользователи идентифицированы. Доступ разрешён."},
   {type:"quantor",title:"Логический сбой",description:"Алгоритм распределения новогодних дел дал сбой. Восстанови истину по аксиомам:\n\n1. ∀x ∈ {Ёлка, Ужин, Подарки}, ∃y ∈ {Мама, Папа, Дети} — каждое дело поручено кому-то\n2. ¬(∃y, ∀x) — никто не делает всё в одиночку\n3. Мама ≠ Подарки\n4. Папа уже взял Ужин\n\nВопрос: кто наряжает Ёлку?",options:["Только Мама","Только Дети","Мама и Дети вместе","Невозможно определить"],correct:2,successMessage:"Логический модуль восстановлен. Алгоритм работает корректно."},
   {type:"photo",title:"База данных воспоминаний",description:"Система закрыла одно семейное фото. Обсудите вслух — что это за фото и в каком году оно сделано — и выберите ответ. После верного ответа фото «раскодируется».",photoUrl:"https://static.vecteezy.com/system/resources/thumbnails/044/755/631/small_2x/censor-checkered-texture-pixel-mosaic-pattern-blur-effect-hiding-text-image-or-another-forbidden-prohibited-or-privacy-content-adult-only-or-parenting-control-concep-vector.jpg",photoUrlFull:"https://avatars.mds.yandex.net/i?id=c2c513164f8ef254e7c3e146aed02fa0_l-5351536-images-thumbs&n=13",options:["Отпуск на море, 2023","Новый год всей семьёй, 2026","День рождения, 2024","Прогулка в парке, 2025"],correct:1,successMessage:"Воспоминания восстановлены. Фото загружено в полном качестве."},
   {type:"video",title:"Восстановление видео-архива",description:"Видео прервалось на самом интересном месте! Посмотрите фрагмент и угадайте, что было дальше.",videoUrl:"https://www.w3schools.com/html/mov_bbb.mp4",stopAt:3,options:["Папа сказал тост","Мама принесла торт","Брат включил музыку","Сестра сделала фото"],correct:0,successMessage:"Видео-архив восстановлен. Фрагмент воспроизведён полностью."},
@@ -15,7 +15,6 @@ let solvedCount = 0;
 const ERROR_IDS = ['error1','error2','error3','error4','error5','error6','error7','error8'];
 let currentVideo = null;
 
-// переносы строк из JSON делаем видимыми
 function nl(s){ return String(s).replace(/\n/g,'<br>'); }
 
 fetch('data.json')
@@ -94,7 +93,7 @@ function checkAnswer(i){
     btns[i].classList.add('correct');
     if(q.type==='photo') revealPhoto(q.photoUrlFull);
     if(q.type==='video' && currentVideo) currentVideo.play();
-    setTimeout(()=>showSuccessScreen(q.successMessage), 1500);
+    setTimeout(()=>showSuccessScreen(q), 1500);
   } else {
     btns[i].classList.add('wrong');
     setTimeout(()=>{btns.forEach(b=>{b.classList.remove('wrong');b.disabled=false;});}, 1000);
@@ -106,20 +105,28 @@ function revealPhoto(fullUrl){
   if(img){ img.src=fullUrl; img.classList.remove('pixelated'); img.classList.add('revealed'); }
 }
 
-function completePhysical(){ showSuccessScreen(quests[currentQuestIndex].successMessage); }
+function completePhysical(){ showSuccessScreen(quests[currentQuestIndex]); }
 
-function showSuccessScreen(msg){
+function showSuccessScreen(q){
   solvedCount++;
   const pct=Math.round((solvedCount/quests.length)*100);
   document.getElementById('progressFill').style.width=pct+'%';
   document.getElementById('progressText').textContent=pct+'%';
   updateVisualStage();
+
+  const photoHtml = q.successPhoto
+    ? `<div class="success-photo-container"><img class="success-photo" src="${q.successPhoto}" alt="Награда"></div>`
+    : '';
+
   document.getElementById('screen').innerHTML=`
-    <div class="success-screen"><div class="success-icon">✅</div>
-    <div class="success-title">МОДУЛЬ ВОССТАНОВЛЕН!</div>
-    <div class="success-message">${msg}</div>
-    <div class="hint">Прогресс: ${solvedCount} из ${quests.length}</div>
-    <button class="action-btn" onclick="nextQuest()">▶ Следующий модуль</button></div>`;
+    <div class="success-screen">
+      <div class="success-icon">✅</div>
+      <div class="success-title">МОДУЛЬ ВОССТАНОВЛЕН!</div>
+      ${photoHtml}
+      <div class="success-message">${q.successMessage}</div>
+      <div class="hint">Прогресс: ${solvedCount} из ${quests.length}</div>
+      <button class="action-btn" onclick="nextQuest()">▶ Следующий модуль</button>
+    </div>`;
 }
 
 function updateVisualStage(){
