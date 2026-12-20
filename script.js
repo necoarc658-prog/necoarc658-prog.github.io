@@ -104,8 +104,18 @@ function showCurrentQuest(){
     setTimeout(()=>setupVideo(q.stopAt), 500);
   }
   else if(q.type==='binary'){
+    const qrHtml=q.parts.map((p,i)=>{
+      const content=p.qrImage 
+        ? `<img src="${p.qrImage}" alt="${p.hint}" class="qr-image">`
+        : `<div class="qr-puzzle">${nl(p.qrPuzzle)}</div>`;
+      return `<div class="qr-container">
+        <div class="qr-hint">${p.hint}</div>
+        ${content}
+      </div>`;
+    }).join('');
     c=`<div class="module-title">Модуль ${currentQuestIndex+1}: ${q.title}</div>
        <div class="module-description">${nl(q.description)}</div>
+       <div class="qr-grid">${qrHtml}</div>
        <div class="binary-mode-select">
          <button class="action-btn" onclick="showBinaryManual()">✍️ Ввести код вручную</button>
          <button class="action-btn" onclick="showBinaryAssembly()">🧩 Собрать из частей</button>
@@ -200,9 +210,21 @@ function revealPhoto(fullUrl){
 function completePhysical(){ showModuleSuccess(quests[currentQuestIndex]); }
 
 function showBinaryManual(){
+  const q=quests[currentQuestIndex];
+  const qrHtml=q.parts.map((p,i)=>{
+    const content=p.qrImage 
+      ? `<img src="${p.qrImage}" alt="${p.hint}" class="qr-image">`
+      : `<div class="qr-puzzle">${nl(p.qrPuzzle)}</div>`;
+    return `<div class="qr-container">
+      <div class="qr-hint">${p.hint}</div>
+      ${content}
+    </div>`;
+  }).join('');
+  
   document.getElementById('screen').innerHTML=`
     <div class="module-title">Ручной ввод кода</div>
-    <div class="module-description">Введите полный двоичный код (8 групп по 8 бит через пробел):</div>
+    <div class="module-description">Найдите все 8 частей кода в квартире. Сканируйте QR-коды или решите задачу, чтобы узнать, где спрятаны бумажки. Введите полный код в правильном порядке (1→2→3→...→8).</div>
+    <div class="qr-grid">${qrHtml}</div>
     <input type="text" class="binary-input" id="binaryInput" placeholder="11010000 10111010 ...">
     <button class="action-btn" onclick="checkBinaryCode()">✓ Проверить</button>
     <button class="action-btn" style="background:#666;margin-left:10px;" onclick="showCurrentQuest()">← Назад</button>`;
@@ -211,35 +233,96 @@ function showBinaryManual(){
 function showBinaryAssembly(){
   const q=quests[currentQuestIndex];
   binarySlots=[null,null,null,null,null,null,null,null];
+  selectedBinaryCard=null;
+  
+  const qrHtml=q.parts.map((p,i)=>{
+    const content=p.qrImage 
+      ? `<img src="${p.qrImage}" alt="${p.hint}" class="qr-image">`
+      : `<div class="qr-puzzle">${nl(p.qrPuzzle)}</div>`;
+    return `<div class="qr-container">
+      <div class="qr-hint">${p.hint}</div>
+      ${content}
+    </div>`;
+  }).join('');
+  
   const parts=[...q.parts].sort(()=>Math.random()-0.5);
   const partsHtml=parts.map((p,i)=>`<div class="binary-card" data-code="${p.code}" onclick="selectBinaryPart(this)">${p.code}</div>`).join('');
+  
   document.getElementById('screen').innerHTML=`
     <div class="module-title">Сборка из частей</div>
-    <div class="module-description">Найдите все 8 частей кода в квартире и расставьте их в правильном порядке (1→2→3→...→8). Нажмите на карточку, затем на позицию.</div>
+    <div class="module-description">Найдите все 8 частей кода в квартире. Сканируйте QR-коды или решите задачу, чтобы узнать, где спрятаны бумажки. Затем расставьте части в правильном порядке (1→2→3→...→8).<br><br><b>Как пользоваться:</b> 1) Нажмите на карточку с кодом (она подсветится золотым). 2) Нажмите на пустой слот — карточка встанет туда. 3) Чтобы убрать карточку из слота — нажмите на этот слот ещё раз.</div>
+    <div class="qr-grid">${qrHtml}</div>
     <div class="binary-slots" id="binarySlots">
-      ${[0,1,2,3,4,5,6,7].map(i=>`<div class="binary-slot" data-index="${i}" onclick="placeBinaryPart(this)">${i+1}. ___</div>`).join('')}
+      ${[0,1,2,3,4,5,6,7].map(i=>`<div class="binary-slot" data-index="${i}" onclick="placeOrRemoveBinaryPart(this)">${i+1}. ___</div>`).join('')}
     </div>
     <div class="binary-cards" id="binaryCards">${partsHtml}</div>
     <button class="action-btn" onclick="checkBinaryAssembly()">✓ Проверить</button>
+    <button class="action-btn" style="background:#666;margin-left:10px;" onclick="resetBinarySlots()">🔄 Сбросить</button>
     <button class="action-btn" style="background:#666;margin-left:10px;" onclick="showCurrentQuest()">← Назад</button>`;
 }
 
-function selectBinaryCard(card){
+function selectBinaryPart(card){
+  if(card.classList.contains('used')) return;
   document.querySelectorAll('.binary-card').forEach(c=>c.classList.remove('selected'));
   card.classList.add('selected');
   selectedBinaryCard=card;
 }
 
-function placeBinaryPart(slot){
-  if(!selectedBinaryCard) return;
-  const code=selectedBinaryCard.dataset.code;
+function placeOrRemoveBinaryPart(slot){
   const index=parseInt(slot.dataset.index);
+  
+  // Если в слоте уже есть карточка — убираем её
+  if(binarySlots[index]){
+    const code=binarySlots[index];
+    binarySlots[index]=null;
+    slot.textContent=`${index+1}. ___`;
+    slot.dataset.code='';
+    slot.style.borderColor='#333';
+    slot.style.color='#888';
+    
+    const card=document.querySelector(`.binary-card[data-code="${code}"]`);
+    if(card){
+      card.classList.remove('used');
+      card.style.opacity='1';
+      card.style.pointerEvents='auto';
+    }
+    return;
+  }
+  
+  // Если выбрана карточка — ставим её в слот
+  if(!selectedBinaryCard) {
+    alert('Сначала выберите карточку с кодом (кликните на неё), затем нажмите на нужный слот');
+    return;
+  }
+  
+  const code=selectedBinaryCard.dataset.code;
   slot.textContent=`${index+1}. ${code}`;
   slot.dataset.code=code;
   binarySlots[index]=code;
+  
   selectedBinaryCard.classList.add('used');
+  selectedBinaryCard.classList.remove('selected');
   selectedBinaryCard.style.opacity='0.3';
   selectedBinaryCard.style.pointerEvents='none';
+  selectedBinaryCard=null;
+  
+  slot.style.borderColor='#4ade80';
+  slot.style.color='#4ade80';
+}
+
+function resetBinarySlots(){
+  binarySlots=[null,null,null,null,null,null,null,null];
+  document.querySelectorAll('.binary-slot').forEach((slot,i)=>{
+    slot.textContent=`${i+1}. ___`;
+    slot.dataset.code='';
+    slot.style.borderColor='#333';
+    slot.style.color='#888';
+  });
+  document.querySelectorAll('.binary-card').forEach(card=>{
+    card.classList.remove('used','selected');
+    card.style.opacity='1';
+    card.style.pointerEvents='auto';
+  });
   selectedBinaryCard=null;
 }
 
@@ -249,7 +332,7 @@ function checkBinaryCode(){
   if(input===q.fullCode){
     showBinarySuccess();
   } else {
-    alert('Код неверный! Проверьте все 8 частей.');
+    alert('Код неверный! Проверьте все 8 частей. Правильный формат: 8 групп по 8 бит через пробел.');
   }
 }
 
@@ -259,7 +342,7 @@ function checkBinaryAssembly(){
   if(userCode===q.fullCode){
     showBinarySuccess();
   } else {
-    alert('Код неверный! Проверьте порядок частей.');
+    alert('Код неверный! Проверьте порядок частей. Правильный формат: 8 групп по 8 бит через пробел.');
   }
 }
 
