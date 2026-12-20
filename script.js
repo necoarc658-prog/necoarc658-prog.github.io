@@ -17,13 +17,13 @@ const DEFAULT_QUESTS = [
   {type:"video",title:"Восстановление видео-архива",description:"Видео прервалось на самом интересном месте! Посмотрите фрагмент и угадайте, что было дальше.",videoUrl:"https://www.w3schools.com/html/mov_bbb.mp4",stopAt:3,options:["Папа сказал тост","Мама принесла торт","Брат включил музыку","Сестра сделала фото"],correct:0,successMessage:"Видео-архив восстановлен."},
   {type:"binary",title:"Поиск резервного сервера",description:"⚠️ КРИТИЧЕСКАЯ ОШИБКА: Пропал важный фрагмент кода сайта! Найдите 8 частей двоичного кода, спрятанных в квартире. Каждая часть — 8 бит. Соберите их в правильном порядке (1→2→3→...→8). На каждой бумажке указан номер части.",fullCode:"11010000 10111010 11010000 10111110 11010000 10110111 11010000 10110000",parts:[
     {code:"11010000",hint:"Часть 1",qrImage:"https://sun9-62.vkuserphoto.ru/s/v1/ig2/o69JemBBKvegKDhG1HlFWGBJvILF8xGN6TdMIu9JrjXEYsAVNwc95S_VQa_i-UX4i9nO-nvrrsQoy3L4PiLgFpf8.jpg?quality=95&as=32x32,48x48,72x72,108x107,160x159,240x239,360x358,480x477,540x537,640x636,720x716,1080x1074,1086x1080&from=bu&u=ZSV6Kp_C46TJRNthIag_0WXR-DsWwEmOYFYXW6Fxcrc&cs=1086x0"},
-    {code:"10111010",hint:"Часть 2",qrImage:"https://sun9-15.vkuserphoto.ru/s/v1/ig2/nHKRRm4HBNi_Y_Gx7poNtEtz28eaRM90VELUOnR4MRkJZdUMPq4W-XmGpjG9z20wvJ1_UHQQsPCRlKgrcCilS7lPbg6Ohw.jpg?quality=95&as=32x32,48x48,72x72,108x109,160x161,240x242,360x362,480x483,540x544,640x644,720x725,1073x1080&from=bu&u=SfpaR-CVLy7vdBQN1zLv-FifPsWEACzMOMUx_WuW4Hw&cs=1073x0"},
+    {code:"10111010",hint:"Часть 2",qrImage:"https://sun9-85.vkuserphoto.ru/s/v1/ig2/5IiB5ICUhes5TZvaQSxw7PtUaRiRzc7ptJk1CgIudFyPgbpK8NG_tHNw03NQub-c9KHX-G_4c-goiPhUqvgPwHs9Hpd1cQ.jpg?quality=95&as=32x32,48x49,72x73,108x109,160x162,240x243,360x365,480x486,540x547,640x648,720x729,1066x1080&from=bu&u=Khr1bwvMQKsamQjLJ2QphVoNaHz5yOq4m0jO1tDalMU&cs=1066x0"},
     {code:"11010000",hint:"Часть 3",qrImage:"https://sun9-81.vkuserphoto.ru/s/v1/ig2/q1cqIVuTQ9wX37DOLQa090zvH5hDZhTa083kej5xlxuhWUoBduuLMNtAauv-nn_36JzdixUDVy9QKW9-sBvg8-tJTGv45A.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x161,240x241,360x361,480x482,540x542,640x642,720x723,1076x1080&from=bu&u=Bmqmc0AbH-4iZAUPQkI5TzoaYrIQ1DA0B7lnv-O4zfA&cs=1076x0"},
-    {code:"10111110",hint:"Часть 4",qrPuzzle:"⚠️ Часть кода спрятана в квартире! Решите задачу, чтобы узнать где.\n\nКаждая буква русского алфавита имеет номер:\nА=1, Б=2, В=3, Г=4, Д=5, Е=6, Ё=7, Ж=8, З=9, И=10, Й=11, К=12, Л=13, М=14, Н=15, О=16, П=17, Р=18, С=19, Т=20, У=21, Ф=22, Х=23, Ц=24, Ч=25, Ш=26, Щ=27, Ъ=28, Ы=29, Ь=30, Э=31, Ю=32, Я=33\n\nРешите систему:\nx₁ + x₂ = 20\nx₂ - x₃ = 1\nx₃ + x₄ = 13\nx₁ = 2·x₄ + 5\n\nПереведите числа в буквы (x₁x₂x₃x₄) — получите слово. Это место, где спрятана бумажка с кодом."},
-    {code:"11010000",hint:"Часть 5",qrImage:"https://sun9-67.vkuserphoto.ru/s/v1/ig2/ARPo8TKGyFItpA3Yp5DaZVGDKx61-r7of-EIQkxg7f-SLPAzVmZOnHbn31XxNHqk3hnLToT59Li0dXBu0Ze6URsI.jpg?quality=95&as=32x31,48x47,72x70,108x105,160x156,240x234,360x351,480x468,540x527,640x624,720x702,1080x1054,1107x1080&from=bu&u=pCrFKkpuYANpNKRvIpfW1Rn3MZNqLeiOc6Ji19XYVbI&cs=1107x0"},
-    {code:"10110111",hint:"Часть 6",qrImage:"https://sun9-47.vkuserphoto.ru/s/v1/ig2/N-olczvjfSPddVo08xxY1KfWe6DxZMzV4QMPG8eieJdjqKHB_U3VV1RFwIQrlQF4M-kPnc2b9YTnyyW87r5aYecIEfKwfg.jpg?quality=95&as=32x32,48x48,72x72,108x107,160x159,240x239,360x358,480x478,540x538,640x637,720x717,1080x1075,1085x1080&from=bu&u=z7Xkh-U_4uKI2vNHvrgBpveZiEIsETwQ9ttGwjxp8p4&cs=1085x0"},
-    {code:"11010000",hint:"Часть 7",qrImage:"https://sun9-7.vkuserphoto.ru/s/v1/ig2/TxzrAvfX2CYheGbJmmPbq6Qo3RKi6_2X8Qc82L1E1Mj_9rqfdsCIiFGJOXPu1_Y06icV87AfjUcFYpzH3dczmYGoHURUzg.jpg?quality=95&as=32x33,48x49,72x73,108x110,160x163,240x245,360x367,480x490,540x551,640x653,720x735,1058x1080&from=bu&u=VpZOqFeXrNnTEz-IP6M2cT1ki5MUly_S4IxmUHUKlok&cs=1058x0"},
-    {code:"10110000",hint:"Часть 8",qrImage:"https://sun9-70.vkuserphoto.ru/s/v1/ig2/KXH66XGffLNis71pUrSKHW9mQdb4gjJrLadBPZlqx_L6RwKdc4J-yq1dKjGLAl1JOb0o7NWxfzLVvRKPHAyMAHgB.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x239,360x359,480x479,540x538,640x638,720x718,1080x1077,1083x1080&from=bu&u=lx5Y8Gqx3sUA37TmnehcIcKk4WmOuOjbFyVOC0vNK_E&cs=1083x0"}
+    {code:"10111110",hint:"Часть 4",qrImage:"https://sun9-67.vkuserphoto.ru/s/v1/ig2/ARPo8TKGyFItpA3Yp5DaZVGDKx61-r7of-EIQkxg7f-SLPAzVmZOnHbn31XxNHqk3hnLToT59Li0dXBu0Ze6URsI.jpg?quality=95&as=32x31,48x47,72x70,108x105,160x156,240x234,360x351,480x468,540x527,640x624,720x702,1080x1054,1107x1080&from=bu&u=pCrFKkpuYANpNKRvIpfW1Rn3MZNqLeiOc6Ji19XYVbI&cs=1107x0"},
+    {code:"11010000",hint:"Часть 5",qrImage:"https://sun9-47.vkuserphoto.ru/s/v1/ig2/N-olczvjfSPddVo08xxY1KfWe6DxZMzV4QMPG8eieJdjqKHB_U3VV1RFwIQrlQF4M-kPnc2b9YTnyyW87r5aYecIEfKwfg.jpg?quality=95&as=32x32,48x48,72x72,108x107,160x159,240x239,360x358,480x478,540x538,640x637,720x717,1080x1075,1085x1080&from=bu&u=z7Xkh-U_4uKI2vNHvrgBpveZiEIsETwQ9ttGwjxp8p4&cs=1085x0"},
+    {code:"10110111",hint:"Часть 6",qrImage:"https://sun9-7.vkuserphoto.ru/s/v1/ig2/TxzrAvfX2CYheGbJmmPbq6Qo3RKi6_2X8Qc82L1E1Mj_9rqfdsCIiFGJOXPu1_Y06icV87AfjUcFYpzH3dczmYGoHURUzg.jpg?quality=95&as=32x33,48x49,72x73,108x110,160x163,240x245,360x367,480x490,540x551,640x653,720x735,1058x1080&from=bu&u=VpZOqFeXrNnTEz-IP6M2cT1ki5MUly_S4IxmUHUKlok&cs=1058x0"},
+    {code:"11010000",hint:"Часть 7",qrImage:"https://sun9-70.vkuserphoto.ru/s/v1/ig2/KXH66XGffLNis71pUrSKHW9mQdb4gjJrLadBPZlqx_L6RwKdc4J-yq1dKjGLAl1JOb0o7NWxfzLVvRKPHAyMAHgB.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x239,360x359,480x479,540x538,640x638,720x718,1080x1077,1083x1080&from=bu&u=lx5Y8Gqx3sUA37TmnehcIcKk4WmOuOjbFyVOC0vNK_E&cs=1083x0"},
+    {code:"10110000",hint:"Часть 8",qrImage:"https://sun9-67.vkuserphoto.ru/s/v1/ig2/ZreSq1CD9pvelseHx1pfDoc4vu1FYyZY_qU7x-iaR5_mYljgCONWzAzt9fxjfmyY0iq4no7T1mFuCfBAtIVfLPNbY-dvhw.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x241,360x361,480x481,540x541,640x642,720x722,1077x1080&from=bu&u=t_RvFEOC0IzYuC3xyGlsfkGpGWh2NxMjqjfLGAWX5uk&cs=1077x0"}
   ],successMessage:"Резервный сервер подключён. Прогресс: 50%."},
   {type:"quiz",title:"Кулинарный протокол",description:"Какое блюдо мама начинает готовить ПЕРВЫМ за 3 дня до Нового года?",options:["Оливье","Селёдку под шубой","Холодец","Мандарины"],correct:0,successMessage:"Кулинарный протокол восстановлен."},
   {type:"action",title:"Командная синхронизация",description:"⚡ Встаньте в круг и сделайте одновременно: хлопок над головой + поворот на 90° + крикните «О-О-О!»",successMessage:"Синхронизация завершена. Все пользователи в сети."},
@@ -223,7 +223,7 @@ function showBinaryManual(){
   
   document.getElementById('screen').innerHTML=`
     <div class="module-title">Ручной ввод кода</div>
-    <div class="module-description">Найдите все 8 частей кода в квартире. Сканируйте QR-коды или решите задачу, чтобы узнать, где спрятаны бумажки. Введите полный код в правильном порядке (1→2→3→...→8).</div>
+    <div class="module-description">Найдите все 8 частей кода в квартире. Сканируйте QR-коды, чтобы узнать, где спрятаны бумажки. Введите полный код в правильном порядке (1→2→3→...→8).</div>
     <div class="qr-grid">${qrHtml}</div>
     <input type="text" class="binary-input" id="binaryInput" placeholder="11010000 10111010 ...">
     <button class="action-btn" onclick="checkBinaryCode()">✓ Проверить</button>
@@ -250,7 +250,7 @@ function showBinaryAssembly(){
   
   document.getElementById('screen').innerHTML=`
     <div class="module-title">Сборка из частей</div>
-    <div class="module-description">Найдите все 8 частей кода в квартире. Сканируйте QR-коды или решите задачу, чтобы узнать, где спрятаны бумажки. Затем расставьте части в правильном порядке (1→2→3→...→8).<br><br><b>Как пользоваться:</b> 1) Нажмите на карточку с кодом (она подсветится золотым). 2) Нажмите на пустой слот — карточка встанет туда. 3) Чтобы убрать карточку из слота — нажмите на этот слот ещё раз.</div>
+    <div class="module-description">Найдите все 8 частей кода в квартире. Сканируйте QR-коды, чтобы узнать, где спрятаны бумажки. Затем расставьте части в правильном порядке (1→2→3→...→8).<br><br><b>Как пользоваться:</b> 1) Нажмите на карточку с кодом (она подсветится золотым). 2) Нажмите на пустой слот — карточка встанет туда. 3) Чтобы убрать карточку из слота — нажмите на этот слот ещё раз.</div>
     <div class="qr-grid">${qrHtml}</div>
     <div class="binary-slots" id="binarySlots">
       ${[0,1,2,3,4,5,6,7].map(i=>`<div class="binary-slot" data-index="${i}" onclick="placeOrRemoveBinaryPart(this)">${i+1}. ___</div>`).join('')}
@@ -271,7 +271,6 @@ function selectBinaryPart(card){
 function placeOrRemoveBinaryPart(slot){
   const index=parseInt(slot.dataset.index);
   
-  // Если в слоте уже есть карточка — убираем её
   if(binarySlots[index]){
     const code=binarySlots[index];
     binarySlots[index]=null;
@@ -289,7 +288,6 @@ function placeOrRemoveBinaryPart(slot){
     return;
   }
   
-  // Если выбрана карточка — ставим её в слот
   if(!selectedBinaryCard) {
     alert('Сначала выберите карточку с кодом (кликните на неё), затем нажмите на нужный слот');
     return;
