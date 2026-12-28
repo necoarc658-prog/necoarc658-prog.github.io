@@ -20,7 +20,7 @@ const DEFAULT_QUESTS = [
     {description:"В каком году сделано это фото?",photo:"https://sun9-81.vkuserphoto.ru/s/v1/ig2/Ip0Xm3dTdF3HOkrmezErV9TM8fIcogwLpSPmLJIGmw2h1uYHy0cQSEynft2HsA1g7PNY86jZV-P8HiA-vv03NKtm.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,1080x1440,1280x1707,1440x1920&from=bu&u=5F59r61ICQ2rejX29e82qD5BrEcFpinwcMlijCC1TKY&cs=640x0",pixelated:true,options:["2023","2024","2020","2022"],correct:1,successPhoto:"https://sun9-4.vkuserphoto.ru/s/v1/ig2/niBsBrnEYaX8JB1p0WkfTokvTyVbkQMame9ImGuDL6hLnpHUngdMAmNu-1JL17lC7VYG-OpZZttF-aiMzSkM2i1l.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,1080x1440,1280x1707,1440x1920&from=bu&u=PJhRJKhlqDXwknrd0GEau0bkEGYkvUCZ4cx1o6sKqTI&cs=640x0",successMessage:"Верно! 2024 год."},
     {description:"В каком году сделано это фото?",photo:"https://sun9-9.vkuserphoto.ru/s/v1/ig2/s_h9A91GKN5v11j2ZqPePzraob8iHSWSgFpJkjVpsJkuo-XGvXISt9iw0Bf0I1-OxbP5dcKJ_iW7GCSLBZa0_SGIhsfw3g.jpg?quality=95&as=32x24,48x36,72x54,108x81,160x120,240x180,360x270,480x360,540x405,640x480,720x540,1080x810,1280x960,1440x1080,2560x1920&from=bu&u=msDUZE5uFH3gVi5k-iKtEGqgOWA38-LoOJw2CuskV4g&cs=1080x0",pixelated:true,options:["2009","2008","2007","2010"],correct:1,successPhoto:"https://sun9-66.vkuserphoto.ru/s/v1/ig2/tGcDtwuUkkXjHk7b3aaOgp6bXYXd3S3jLPK3TaEmdkN1wn2J9mmkSmM4m6246AFpM3FAKF2dkCjIoSVWPVg4q4uA.jpg?quality=95&as=32x24,48x36,72x54,108x81,160x120,240x180,360x270,480x360,540x405,640x480,720x540,1080x810,1280x960,1440x1080,2560x1920&from=bu&u=S_a-iSreG5VefeGBp3eNMmyqE2_MAqGcZlWBBqeQiCs&cs=1080x0",successMessage:"Верно! 2008 год."}
   ],successMessage:"Все воспоминания восстановлены!"},
-  {type:"video",title:"Восстановление видео-архива",description:"Видео прервалось на самом интересном месте! Посмотрите фрагмент и угадайте, что было дальше.",videoUrl:"https://www.w3schools.com/html/mov_bbb.mp4",stopAt:3,options:["Папа сказал тост","Мама принесла торт","Брат включил музыку","Сестра сделала фото"],correct:0,successMessage:"Видео-архив восстановлен."},
+  {type:"presentation",title:"Восстановление видео-архива",description:"⚠️ ВИДЕО-АРХИВ ПОВРЕЖДЁН! Сайт не может воспроизвести видеофайл. Откройте презентацию на экране, чтобы посмотреть фрагмент и угадать, что было дальше.",successMessage:"Видео-архив восстановлен через презентацию."},
   {type:"binary",title:"Поиск резервного сервера",description:"⚠️ КРИТИЧЕСКАЯ ОШИБКА: Пропал важный фрагмент кода сайта! Найдите 8 частей двоичного кода, спрятанных в квартире. Каждая часть — 8 бит. Соберите их в правильном порядке (1→2→3→...→8). На каждой бумажке указан номер части.",fullCode:"11010000 10111010 11010000 10111110 11010000 10110111 11010000 10110000",parts:[
     {code:"11010000",hint:"Часть 1",qrImage:"https://sun9-62.vkuserphoto.ru/s/v1/ig2/o69JemBBKvegKDhG1HlFWGBJvILF8xGN6TdMIu9JrjXEYsAVNwc95S_VQa_i-UX4i9nO-nvrrsQoy3L4PiLgFpf8.jpg?quality=95&as=32x32,48x48,72x72,108x107,160x159,240x239,360x358,480x477,540x537,640x636,720x716,1080x1074,1086x1080&from=bu&u=ZSV6Kp_C46TJRNthIag_0WXR-DsWwEmOYFYXW6Fxcrc&cs=1086x0"},
     {code:"10111010",hint:"Часть 2",qrImage:"https://sun9-85.vkuserphoto.ru/s/v1/ig2/5IiB5ICUhes5TZvaQSxw7PtUaRiRzc7ptJk1CgIudFyPgbpK8NG_tHNw03NQub-c9KHX-G_4c-goiPhUqvgPwHs9Hpd1cQ.jpg?quality=95&as=32x32,48x49,72x73,108x109,160x162,240x243,360x365,480x486,540x547,640x648,720x729,1066x1080&from=bu&u=Khr1bwvMQKsamQjLJ2QphVoNaHz5yOq4m0jO1tDalMU&cs=1066x0"},
@@ -95,6 +95,14 @@ function showCurrentQuest(){
     const opts=q.options.map((o,i)=>`<button class="option-btn" onclick="checkAnswer(${i})">${o}</button>`).join('');
     c=`<div class="module-title">Модуль ${currentQuestIndex+1}: ${q.title}</div><div class="module-description">${nl(q.description)}</div><div class="options">${opts}</div>`;
   }
+  else if(q.type==='presentation'){
+    c=`<div class="module-title">Модуль ${currentQuestIndex+1}: ${q.title}</div>
+       <div class="presentation-box">
+         <div class="presentation-text">⚠️ САЙТ СЛОМАН!<br>ОТКРОЙТЕ ПРЕЗЕНТАЦИЮ!</div>
+         <div class="module-description">${nl(q.description)}</div>
+       </div>
+       <button class="action-btn" onclick="completePhysical()">✅ Выполнено!</button>`;
+  }
   else if(q.type==='photo'){
     const opts=q.options.map((o,i)=>`<button class="option-btn" onclick="checkAnswer(${i})">${o}</button>`).join('');
     c=`<div class="module-title">Модуль ${currentQuestIndex+1}: ${q.title}</div>
@@ -164,7 +172,7 @@ function checkMultiAnswer(i){
 
 function showMultiSuccess(qq){
   const photoHtml = (qq.successPhoto && qq.successPhoto.length > 0)
-    ? `<div class="success-photo-container"><img class="success-photo" src="${qq.successPhoto}" alt="Награда"></div>`
+    ? `<div class="success-photo-container"><img class="success-photo" src="${qq.successPhoto}" alt="Награда" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><div class="success-photo-fallback" style="display:none;">📷 Фото не загрузилось (ссылка заблокирована), но ответ верный!</div></div>`
     : '';
   document.getElementById('screen').innerHTML=`
     <div class="success-screen">
@@ -210,6 +218,13 @@ function revealPhoto(fullUrl){
       img.classList.remove('pixelated');
       img.classList.add('revealed');
       img.style.opacity='1';
+      img.onerror=function(){
+        this.style.display='none';
+        const fb=document.createElement('div');
+        fb.className='success-photo-fallback';
+        fb.textContent='📷 Фото не загрузилось (ссылка заблокирована), но ответ верный!';
+        this.parentNode.appendChild(fb);
+      };
     }, 800);
   }
 }
