@@ -32,9 +32,15 @@ const DEFAULT_QUESTS = [
     {code:"11010000",hint:"Часть 7",qrImage:"https://sun9-70.vkuserphoto.ru/s/v1/ig2/KXH66XGffLNis71pUrSKHW9mQdb4gjJrLadBPZlqx_L6RwKdc4J-yq1dKjGLAl1JOb0o7NWxfzLVvRKPHAyMAHgB.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x239,360x359,480x479,540x538,640x638,720x718,1080x1077,1083x1080&from=bu&u=lx5Y8Gqx3sUA37TmnehcIcKk4WmOuOjbFyVOC0vNK_E&cs=1083x0"},
     {code:"10110000",hint:"Часть 8",qrImage:"https://sun9-67.vkuserphoto.ru/s/v1/ig2/ZreSq1CD9pvelseHx1pfDoc4vu1FYyZY_qU7x-iaR5_mYljgCONWzAzt9fxjfmyY0iq4no7T1mFuCfBAtIVfLPNbY-dvhw.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x241,360x361,480x481,540x541,640x642,720x722,1077x1080&from=bu&u=t_RvFEOC0IzYuC3xyGlsfkGpGWh2NxMjqjfLGAWX5uk&cs=1077x0"}
   ],successMessage:"Резервный сервер подключён. Прогресс: 50%."},
-  {type:"quiz",title:"Кулинарный протокол",description:"Какое блюдо мама начинает готовить ПЕРВЫМ за 3 дня до Нового года?",options:["Оливье","Селёдку под шубой","Холодец","Мандарины"],correct:0,successMessage:"Кулинарный протокол восстановлен."},
-  {type:"action",title:"Командная синхронизация",description:"⚡ Встаньте в круг и сделайте одновременно: хлопок над головой + поворот на 90° + крикните «О-О-О!»",successMessage:"Синхронизация завершена. Все пользователи в сети."},
-  {type:"physical",title:"Поиск главного ключа",description:"🔑 Финальный ключ спрятан в квартире. Подсказка: там, где хранятся самые тёплые воспоминания (фотоальбом / под ёлку / коробка с игрушками).",successMessage:"Главный ключ найден!"}
+  {type:"physical",title:"Калибровка по кинокадрам",description:"🎬 КРИТИЧЕСКАЯ ОШИБКА: новогодние фильмы удалены из памяти системы!\nДля восстановления архива необходимо воссоздать эталонные сцены.\n\nИНСТРУКЦИЯ ПО ВОССТАНОВЛЕНИЮ:\n1. Возьмите карточку с кадром из фильма\n2. Воссоздайте сцену в точности (позы, эмоции, реквизит)\n3. Сфотографируйтесь — это и есть «восстановленный кадр»\n4. Покажите фото и нажмите «Выполнено»\n\n⚠️ Чем точнее повтор — тем выше качество восстановления архива!",successMessage:"Киноархив восстановлен! Все кадры воссозданы."},
+  {type:"sketch",title:"Театральная лаборатория",description:"🎭 КРИТИЧЕСКАЯ ОШИБКА: система потеряла чувство юмора!\nДля восстановления необходимо создать импровизированные сценки.\n\nИНСТРУКЦИЯ:\n1. Выберите тему\n2. Придумайте сценку (2-3 минуты)\n3. Покажите всем\n4. Поставьте галочку ✓\n\n⚠️ Чем креативнее — тем выше качество восстановления!",sketches:[
+    {title:"Новый год 2050",description:"Как семья встречает праздник через 25 лет. Какие технологии? Какие традиции останутся?"},
+    {title:"Год глазами кота/собаки",description:"Ваш питомец рассказывает, как прошёл его год. Что он думает о семье?"},
+    {title:"Семья в мире, где все мысли вслух",description:"Внезапно у всех пропал внутренний голос — теперь каждая мысль звучит громко."},
+    {title:"Семья в мире, где всё рифмуется",description:"Все члены семьи могут говорить только рифмами. Любой разговор превращается в поэзию."},
+    {title:"Семья как рекламный ролик",description:"Всё идеально, все улыбаются, все пьют сок из одного стакана и говорят слоганами."},
+    {title:"Семья в мире, где все говорят только вопросами",description:"Каждый ответ должен быть вопросом. Обычный разговор превращается в бесконечный допрос."}
+  ],successMessage:"Театральная лаборатория завершена! Чувство юмора восстановлено."}
 ];
 
 let quests = [];
@@ -45,6 +51,7 @@ const ERROR_IDS = ['error1','error2','error3','error4','error5','error6','error7
 let currentVideo = null;
 let selectedBinaryCard = null;
 let binarySlots = [null,null,null,null,null,null,null,null];
+let sketchChecks = [false,false,false,false,false,false];
 
 function nl(s){ return String(s).replace(/\n/g,'<br>'); }
 
@@ -138,13 +145,56 @@ function showCurrentQuest(){
        </div>`;
   }
   else if(q.type==='physical'){
-    c=`<div class="module-title">Модуль ${currentQuestIndex+1}: ${q.title}</div><div class="module-description">${nl(q.description)}</div><button class="action-btn" onclick="completePhysical()">✅ Я нашёл(ла)!</button>`;
+    c=`<div class="module-title">Модуль ${currentQuestIndex+1}: ${q.title}</div><div class="module-description">${nl(q.description)}</div><button class="action-btn" onclick="completePhysical()">✅ Выполнено!</button>`;
   }
   else if(q.type==='action'){
     c=`<div class="module-title">Модуль ${currentQuestIndex+1}: ${q.title}</div><div class="module-description">${nl(q.description)}</div><button class="action-btn" onclick="completePhysical()">✅ Выполнено!</button>`;
   }
+  else if(q.type==='sketch'){
+    sketchChecks=[false,false,false,false,false,false];
+    const sketchesHtml=q.sketches.map((s,i)=>`
+      <div class="sketch-item" data-index="${i}" onclick="toggleSketch(${i})">
+        <div class="sketch-checkbox" id="sketchCheck${i}"></div>
+        <div class="sketch-text">
+          <div class="sketch-title">${s.title}</div>
+          <div class="sketch-desc">${s.description}</div>
+        </div>
+      </div>
+    `).join('');
+    c=`<div class="module-title">Модуль ${currentQuestIndex+1}: ${q.title}</div>
+       <div class="module-description">${nl(q.description)}</div>
+       <div class="sketch-list">${sketchesHtml}</div>
+       <div class="sketch-counter" id="sketchCounter">Выполнено: 0 из ${q.sketches.length}</div>
+       <button class="action-btn sketch-complete-btn" id="sketchCompleteBtn" onclick="completeSketch()">✅ Задание выполнено!</button>`;
+  }
 
   screen.innerHTML=c;
+}
+
+function toggleSketch(i){
+  sketchChecks[i]=!sketchChecks[i];
+  const item=document.querySelector(`.sketch-item[data-index="${i}"]`);
+  const check=document.getElementById(`sketchCheck${i}`);
+  if(sketchChecks[i]){
+    item.classList.add('checked');
+    check.textContent='✓';
+  } else {
+    item.classList.remove('checked');
+    check.textContent='';
+  }
+  const done=sketchChecks.filter(x=>x).length;
+  const q=quests[currentQuestIndex];
+  document.getElementById('sketchCounter').textContent=`Выполнено: ${done} из ${q.sketches.length}`;
+  const btn=document.getElementById('sketchCompleteBtn');
+  if(done===q.sketches.length){
+    btn.classList.add('visible');
+  } else {
+    btn.classList.remove('visible');
+  }
+}
+
+function completeSketch(){
+  showModuleSuccess(quests[currentQuestIndex]);
 }
 
 function setupVideo(stopAt){
@@ -219,6 +269,13 @@ function revealPhoto(fullUrl){
       img.classList.remove('pixelated');
       img.classList.add('revealed');
       img.style.opacity='1';
+      img.onerror=function(){
+        this.style.display='none';
+        const fb=document.createElement('div');
+        fb.className='success-photo-fallback';
+        fb.textContent='📷 Фото не загрузилось (ссылка заблокирована), но ответ верный!';
+        this.parentNode.appendChild(fb);
+      };
     }, 800);
   }
 }
