@@ -101,8 +101,8 @@
           "photo": "https://sun9-50.vkuserphoto.ru/s/v1/ig2/GvTk0dqRNgjZImXrF-tHNXD73vMflOwbhGVOsWU70BrypxTv-V-dbwyAabXd1AROxzXi0P9g0pjArPfG2YNyuvqF.jpg?quality=95&as=32x24,48x36,72x54,108x81,160x120,240x180,360x270,480x360,540x405,640x480,720x541,987x741&from=bu&u=YJdkU87-uVaJ5JvocLy2GpXbEtERC4WNv4eanRrZ4NA&cs=987x0",
           "pixelated": true,
           "options": ["2019", "2021", "2024", "2025"],
-          "correct": 3,
-          "successPhoto": "",
+                   "correct": 3,
+          "successPhoto": "https://sun9-87.vkuserphoto.ru/s/v1/ig2/Hd2K4YRLzpUJtOZV6Si4spFgf9pGUe7Ey602CVrsM50wfgSNhu6ejPgZCQ-ZrIJTvD8i_SJOsGaQBX3kv3m12I9c.jpg?quality=95&as=32x24,48x36,72x54,108x81,160x120,240x180,360x270,480x360,540x405,640x480,720x541,987x741&from=bu&u=R5TE7lS4Owb4mUM7Z7506-8A3i7CBBj0GfEREoE8Erc&cs=987x0",
           "successMessage": "Верно! 2025 год."
         },
         {
