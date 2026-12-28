@@ -82,3 +82,4 @@ body.celebration .header{border-color:#ffd700!important;background:rgba(255,215,
 body.celebration .warning-label{color:#ffd700!important;animation:none!important;}
 body.celebration .screen{background:rgba(255,255,255,.06)!important;border-color:#ffd700!important;box-shadow:0 0 40px rgba(255,215,0,.35)!important;}
 body.cele
+.question-photo.pixelated{filter:blur(8px) saturate(0.7);image-rendering:pixelated;}
