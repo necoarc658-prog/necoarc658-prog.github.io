@@ -42,6 +42,12 @@
           "options": ["Мама", "Папа", "Аня", "Саша", "Юля", "Бабушка", "Алиса"],
           "correct": 1,
           "successPhoto": "https://sun9-70.vkuserphoto.ru/s/v1/ig2/s_pKyLT4I2ytKUb8GcUal5bphNsXDHm1fp3Fw5qBiLcvy3fd2bK2OY63wu1s0QW5N_dkqRdjoAVUwRh3mX80gnGy.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,960x1280&from=bu&cs=960x0"
+        },
+        {
+          "description": "Кто в детстве предпочитал есть вместо фруктов имбирь?",
+          "options": ["Мама", "Папа", "Аня", "Саша", "Юля", "Бабушка", "Алиса"],
+          "correct": 6,
+          "successPhoto": "https://sun9-16.vkuserphoto.ru/s/v1/ig2/sWNdf5QRyjmAMD9R2B4ticJGDZuYKjZDoOvaslMborqzsgYdniAXhmF_8L88xovhC1ZXOX7aOJXj183fq7FFRsel.jpg?as=32x24%2C48x36%2C72x54%2C108x81%2C160x120%2C240x180%2C360x270%2C480x360%2C540x405%2C640x480%2C720x540%2C1080x810%2C1280x960%2C1440x1080%2C1920x1440&cs=1080x0&from=bu&quality=95&u=KCiTFM7KanB7EG6mWKXlNpFS7x-QUj5Fo-xAw35ivvA"
         }
       ],
       "successMessage": "Пользователи идентифицированы. Доступ разрешён."
