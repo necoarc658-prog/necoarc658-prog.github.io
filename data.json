@@ -83,14 +83,57 @@
       "successMessage": "Логический модуль полностью восстановлен."
     },
     {
-      "type": "photo",
+      "type": "multi-quiz",
       "title": "База данных воспоминаний",
-      "description": "Система закрыла одно семейное фото. Обсудите вслух — что это за фото и в каком году оно сделано — и выберите ответ.",
-      "photoUrl": "https://static.vecteezy.com/system/resources/thumbnails/044/755/631/small_2x/censor-checkered-texture-pixel-mosaic-pattern-blur-effect-hiding-text-image-or-another-forbidden-prohibited-or-privacy-content-adult-only-or-parenting-control-concep-vector.jpg",
-      "photoUrlFull": "https://avatars.mds.yandex.net/i?id=c2c513164f8ef254e7c3e146aed02fa0_l-5351536-images-thumbs&n=13",
-      "options": ["Отпуск на море, 2023", "Новый год всей семьёй, 2026", "День рождения, 2024", "Прогулка в парке, 2025"],
-      "correct": 1,
-      "successMessage": "Воспоминания восстановлены."
+      "description": "Система потеряла даты создания семейных фото. Обсудите вслух — в каком году сделано каждое фото — и выберите ответ. После верного ответа фото «оживёт».",
+      "questions": [
+        {
+          "description": "В каком году сделано это фото?",
+          "photo": "https://sun9-55.vkuserphoto.ru/s/v1/ig2/arLPiCudb3hgyCa4Dj7gOs2igOvWCOYAgOXj_kB4e1-AC_1BNrsjuMTLI0rYpBTWOmQ299k-zLTUCHpQLNWXisSR4qwg5g.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,1080x1440,1280x1707,1440x1920,1920x2560&from=bu&u=5emA9EFA3QVfytW4kBnT8P8bKLXo5BVdeAbZr2x7xVY&cs=640x0",
+          "pixelated": true,
+          "options": ["2011", "2015", "2018", "2014"],
+          "correct": 1,
+          "successPhoto": "https://sun9-9.vkuserphoto.ru/s/v1/ig2/f50lD6_mrsF9av8N1unhvDKXY53Y3ZaZb-v3BNVLHA2K00F-EMO5oni_739O5owf0LDu8W90JQr3BaCupMq3Ft4E.jpg?as=32x43%2C48x64%2C72x96%2C108x144%2C160x213%2C240x320%2C360x480%2C480x640%2C540x720%2C640x853%2C720x960%2C1080x1440%2C1280x1707%2C1440x1920%2C1920x2560&cs=640x0&from=bu&quality=95&u=D9mPDLt2jSMdl4PcPBRz0Ot5TA8iR6VQ3LM5dLXatvY",
+          "successMessage": "Верно! 2015 год."
+        },
+        {
+          "description": "В каком году сделано это фото?",
+          "photo": "https://sun9-50.vkuserphoto.ru/s/v1/ig2/GvTk0dqRNgjZImXrF-tHNXD73vMflOwbhGVOsWU70BrypxTv-V-dbwyAabXd1AROxzXi0P9g0pjArPfG2YNyuvqF.jpg?quality=95&as=32x24,48x36,72x54,108x81,160x120,240x180,360x270,480x360,540x405,640x480,720x541,987x741&from=bu&u=YJdkU87-uVaJ5JvocLy2GpXbEtERC4WNv4eanRrZ4NA&cs=987x0",
+          "pixelated": true,
+          "options": ["2019", "2021", "2024", "2025"],
+          "correct": 3,
+          "successPhoto": "",
+          "successMessage": "Верно! 2025 год."
+        },
+        {
+          "description": "В каком году сделано это фото?",
+          "photo": "https://sun9-46.vkuserphoto.ru/s/v1/ig2/5_5FSMQe6bAb4xkT8I9wxJBdJxOTXuhk1IXQg5Rge0YHwekWjkJHGPg9uWgsPNnZQCDeFaTQBLgYhFvojU3vX36c.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,1080x1440,1280x1707,1440x1920,1920x2560&from=bu&u=H6p24yVdV54ud1dinVzGzNsWxEtT0jYJhD68BOnxcOM&cs=640x0",
+          "pixelated": true,
+          "options": ["2010", "2013", "2011", "2015"],
+          "correct": 2,
+          "successPhoto": "https://sun9-87.vkuserphoto.ru/s/v1/ig2/U64LdBn-LDs14G7Cytwhxm9lf24AXPjbMazOPTGy4ADy9FJjpJue5BgO_vJ3-zYQ11B71EjulgKGy2CBfayzx_2L.jpg?as=32x43%2C48x64%2C72x96%2C108x144%2C160x213%2C240x320%2C360x480%2C480x640%2C540x720%2C640x853%2C720x960%2C1080x1440%2C1280x1707%2C1440x1920%2C1920x2560&cs=640x0&from=bu&quality=95&u=Mr-SsT6I0AymxjM9hCAm1fNjEOxqmDeYEc64iinares",
+          "successMessage": "Верно! 2011 год."
+        },
+        {
+          "description": "В каком году сделано это фото?",
+          "photo": "https://sun9-81.vkuserphoto.ru/s/v1/ig2/Ip0Xm3dTdF3HOkrmezErV9TM8fIcogwLpSPmLJIGmw2h1uYHy0cQSEynft2HsA1g7PNY86jZV-P8HiA-vv03NKtm.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,1080x1440,1280x1707,1440x1920&from=bu&u=5F59r61ICQ2rejX29e82qD5BrEcFpinwcMlijCC1TKY&cs=640x0",
+          "pixelated": true,
+          "options": ["2023", "2024", "2020", "2022"],
+          "correct": 1,
+          "successPhoto": "https://sun9-4.vkuserphoto.ru/s/v1/ig2/niBsBrnEYaX8JB1p0WkfTokvTyVbkQMame9ImGuDL6hLnpHUngdMAmNu-1JL17lC7VYG-OpZZttF-aiMzSkM2i1l.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,1080x1440,1280x1707,1440x1920&from=bu&u=PJhRJKhlqDXwknrd0GEau0bkEGYkvUCZ4cx1o6sKqTI&cs=640x0",
+          "successMessage": "Верно! 2024 год."
+        },
+        {
+          "description": "В каком году сделано это фото?",
+          "photo": "https://sun9-9.vkuserphoto.ru/s/v1/ig2/s_h9A91GKN5v11j2ZqPePzraob8iHSWSgFpJkjVpsJkuo-XGvXISt9iw0Bf0I1-OxbP5dcKJ_iW7GCSLBZa0_SGIhsfw3g.jpg?quality=95&as=32x24,48x36,72x54,108x81,160x120,240x180,360x270,480x360,540x405,640x480,720x540,1080x810,1280x960,1440x1080,2560x1920&from=bu&u=msDUZE5uFH3gVi5k-iKtEGqgOWA38-LoOJw2CuskV4g&cs=1080x0",
+          "pixelated": true,
+          "options": ["2009", "2008", "2007", "2010"],
+          "correct": 1,
+          "successPhoto": "https://sun9-66.vkuserphoto.ru/s/v1/ig2/tGcDtwuUkkXjHk7b3aaOgp6bXYXd3S3jLPK3TaEmdkN1wn2J9mmkSmM4m6246AFpM3FAKF2dkCjIoSVWPVg4q4uA.jpg?quality=95&as=32x24,48x36,72x54,108x81,160x120,240x180,360x270,480x360,540x405,640x480,720x540,1080x810,1280x960,1440x1080,2560x1920&from=bu&u=S_a-iSreG5VefeGBp3eNMmyqE2_MAqGcZlWBBqeQiCs&cs=1080x0",
+          "successMessage": "Верно! 2008 год."
+        }
+      ],
+      "successMessage": "Все воспоминания восстановлены!"
     },
     {
       "type": "video",
