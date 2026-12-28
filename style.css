@@ -79,6 +79,18 @@ body.broken-stage-2{background:#0f0f0f;}body.broken-stage-4{background:#141414;}
 .qr-puzzle{color:#ccc;font-size:13px;line-height:1.5;text-align:left;white-space:pre-wrap;}
 .presentation-box{background:rgba(255,0,0,.08);border:2px solid #ff3333;border-radius:12px;padding:30px;text-align:center;margin:20px 0;}
 .presentation-text{color:#ff3333;font-size:20px;font-weight:bold;margin-bottom:20px;animation:blink 1.5s infinite;}
+.sketch-list{display:flex;flex-direction:column;gap:12px;margin:20px 0;}
+.sketch-item{display:flex;align-items:flex-start;gap:12px;background:rgba(20,20,20,0.8);border:2px solid #333;border-radius:8px;padding:15px;cursor:pointer;transition:all 0.2s;user-select:none;}
+.sketch-item:hover{border-color:#4ade80;background:rgba(74,222,128,0.05);}
+.sketch-item.checked{border-color:#4ade80;background:rgba(74,222,128,0.1);}
+.sketch-checkbox{width:24px;height:24px;min-width:24px;border:2px solid #555;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:16px;color:#4ade80;transition:all 0.2s;margin-top:2px;}
+.sketch-item.checked .sketch-checkbox{background:#4ade80;border-color:#4ade80;color:#0a0a0a;}
+.sketch-text{flex:1;color:#e0e0e0;font-size:15px;line-height:1.5;}
+.sketch-title{color:#4ade80;font-weight:bold;margin-bottom:4px;font-size:16px;}
+.sketch-desc{color:#aaa;font-size:14px;}
+.sketch-complete-btn{display:none;margin-top:20px;animation:pulse 1s infinite;}
+.sketch-complete-btn.visible{display:inline-block;}
+.sketch-counter{color:#888;font-size:14px;margin-top:15px;text-align:center;}
 body.celebration{background:linear-gradient(160deg,#0f3d2e 0%,#5a1414 60%,#7b1e1e 100%)!important;}
 body.celebration .scanlines{display:none!important;}
 body.celebration .error-msg{display:none!important;}
